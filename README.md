@@ -2,8 +2,6 @@
 
 ### A personal portfolio showcasing my work, projects, and journey as a Full Stack Developer passionate about building scalable web applications and AI-powered solutions.
 
-![Cover](./public/images/CodeGenie.png)
-
 > **This is a preview image. Visit the live demo for the complete experience.**
 
 ---
