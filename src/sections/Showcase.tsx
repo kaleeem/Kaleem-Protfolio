@@ -14,6 +14,15 @@ interface Project {
 
 const projects: Project[] = [
   {
+    id: 4,
+    name: "Style-Edit",
+    description: "Designed and developed a modern, responsive e-commerce website for a clothing business, featuring product browsing across Men, Women, and Kids categories, dynamic product listings, admin-side product and image management, multi-product cart functionality, and a streamlined WhatsApp-based ordering experience.",
+    stack: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    image: "/images/StyleEdit.jpg",
+    github: null,
+    live: "https://style-edit-store.vercel.app/",
+  },
+  {
     id: 1,
     name: "CodeGenie",
     description: "An AI-powered browser-based development environment that allows users to create, edit, and run projects directly in the browser without local setup. Features include an interactive code editor, project templates, secure authentication, file management, and an integrated AI assistant for code generation, debugging, and smart development support.",
@@ -113,7 +122,7 @@ const Showcase: React.FC = () => {
                   </AnimatePresence>
                 </div>
                 <span>/</span>
-                <span className="px-3">03</span>
+                <span className="px-3">{String(projects.length).padStart(2, '0')}</span>
                 <span>]</span>
               </div>
 
@@ -180,7 +189,7 @@ const Showcase: React.FC = () => {
 
         {/* RIGHT — Image Column */}
         <div className="w-[55%]">
-          {projects.slice(0, 3).map((item, index) => (
+          {projects.map((item, index) => (
             <motion.div
               key={item.id}
               className="flex items-center justify-end px-8"
@@ -201,30 +210,32 @@ const Showcase: React.FC = () => {
                   )}
 
                   {/* Desktop Hover Overlay */}
-                  <div className="absolute inset-0 z-30 flex items-center justify-center gap-3 bg-black/40 opacity-0 hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
-                    {item.github !== null && (
-                      <a
-                        href={item.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md transform translate-y-2 hover:translate-y-0 transition-transform duration-300"
-                      >
-                        <Github size={18} className="text-white" />
-                        <span className="text-[10px] font-bold text-white tracking-[0.2em] uppercase">GitHub</span>
-                      </a>
-                    )}
-                    {item.live !== null && (
-                      <a
-                        href={item.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md transform translate-y-2 hover:translate-y-0 transition-transform duration-300"
-                      >
-                        <ExternalLink size={18} className="text-white" />
-                        <span className="text-[10px] font-bold text-white tracking-[0.2em] uppercase">Live</span>
-                      </a>
-                    )}
-                  </div>
+                  {(item.github !== null || item.live !== null) && (
+                    <div className="absolute inset-0 z-30 flex items-center justify-center gap-3 bg-black/40 opacity-0 hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+                      {item.github !== null && (
+                        <a
+                          href={item.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md transform translate-y-2 hover:translate-y-0 transition-transform duration-300"
+                        >
+                          <Github size={18} className="text-white" />
+                          <span className="text-[10px] font-bold text-white tracking-[0.2em] uppercase">GitHub</span>
+                        </a>
+                      )}
+                      {item.live !== null && (
+                        <a
+                          href={item.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md transform translate-y-2 hover:translate-y-0 transition-transform duration-300"
+                        >
+                          <ExternalLink size={18} className="text-white" />
+                          <span className="text-[10px] font-bold text-white tracking-[0.2em] uppercase">Live</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
 
                 </div>
               </div>
